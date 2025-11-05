@@ -1,0 +1,39 @@
+import random
+
+print("===== MULTIPLAYER NUMBER GUESSING GAME =====")
+
+players = int(input("Enter number of players: "))
+player_names = []
+
+for i in range(players):
+    name = input(f"Enter player {i+1} name: ")
+    player_names.append(name)
+
+lower = 1
+upper = 100
+secret = random.randint(lower, upper)
+
+scores = {name: 0 for name in player_names}
+winner = None
+
+print(f"I have chosen a number between {lower} and {upper}.")
+
+while True:
+    for name in player_names:
+        guess = int(input(f"{name}, enter your guess: "))
+        scores[name] += 1
+        if guess < secret:
+            print("Too Low")
+        elif guess > secret:
+            print("Too High")
+        else:
+            winner = name
+            break
+    if winner:
+        break
+
+print(f"\nWinner: {winner}")
+print(f"Number was: {secret}")
+print("\nAttempts taken:")
+for name in player_names:
+    print(f"{name}: {scores[name]}")
